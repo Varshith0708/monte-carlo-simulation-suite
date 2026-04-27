@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monte Carlo Simulation Suite | Academic Computational Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="header-badge">Academic Simulation Platform</div>
+            <h1 class="title">Monte Carlo Simulation Suite</h1>
+            <p class="subtitle">Interactive Computational Probability & Scientific Simulation</p>
+            <div class="header-stats">
+                <span class="stat-item">🎯 Probability Theory</span>
+                <span class="stat-item">📊 Statistical Analysis</span>
+                <span class="stat-item">🔬 Scientific Computing</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="dashboard-grid">
+            <div class="card fade-in">
+                <div class="card-header">
+                    <div class="card-icon">🎰</div>
+                    <div>
+                        <h2 class="card-title">Monty Hall Problem</h2>
+                        <p class="card-description">Simulate the famous probability paradox. Compare staying with your choice vs. switching doors.</p>
+                    </div>
+                </div>
+                
+                <div class="card-content">
+                    <div class="explanation">
+                        <p><strong>The Problem:</strong> You pick one of three doors. The host knows where the prize is and opens a losing door. Should you switch to the remaining door?</p>
+                        <p><strong>The Paradox:</strong> Switching doubles your odds from 1/3 to 2/3!</p>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="monty-trials">Number of Trials:</label>
+                        <input type="number" id="monty-trials" min="100" max="10000000" value="100000" class="input-field" placeholder="Enter number of trials">
+                        <span class="input-hint">Recommended: 10,000+ for accurate results</span>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="runMontyHall()">
+                        <span class="btn-icon">▶</span> Run Simulation
+                    </button>
+
+                    <div id="monty-results" class="results-area hidden">
+                        <div class="result-header">
+                            <span class="result-label">Total Trials</span>
+                            <span id="monty-total-trials" class="result-value-large">-</span>
+                        </div>
+                        <div class="result-comparison">
+                            <div class="result-box stay">
+                                <span class="result-box-label">Stay Strategy</span>
+                                <span id="monty-stay" class="result-box-value">-</span>
+                                <span class="result-box-detail">Wins by keeping original choice</span>
+                            </div>
+                            <div class="result-box switch">
+                                <span class="result-box-label">Switch Strategy</span>
+                                <span id="monty-switch" class="result-box-value">-</span>
+                                <span class="result-box-detail">Wins by switching to other door</span>
+                            </div>
+                        </div>
+                        <div class="insight">
+                            <strong>💡 Strategic Conclusion:</strong> <span id="monty-conclusion">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card fade-in" style="animation-delay: 0.1s;">
+                <div class="card-header">
+                    <div class="card-icon">🔢</div>
+                    <div>
+                        <h2 class="card-title">Pi Approximation</h2>
+                        <p class="card-description">Estimate π by randomly sampling points in a square and counting those inside a circle.</p>
+                    </div>
+                </div>
+
+                <div class="card-content">
+                    <div class="explanation">
+                        <p><strong>The Method:</strong> Generate random points in a unit square. Count how many fall within the inscribed quarter circle.</p>
+                        <p><strong>The Formula:</strong> π ≈ 4 × (points in circle) / (total points)</p>
+                        <p><strong>Educational Note:</strong> Demonstrates Monte Carlo scientific approximation through random sampling.</p>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="pi-samples">Number of Random Points:</label>
+                        <input type="number" id="pi-samples" min="100" max="10000000" value="1000000" class="input-field" placeholder="Enter number of points">
+                        <span class="input-hint">Recommended: 100,000+ for better accuracy</span>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="runPiApproximation()">
+                        <span class="btn-icon">▶</span> Estimate π
+                    </button>
+
+                    <div id="pi-results" class="results-area hidden">
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <span class="result-label">Total Samples</span>
+                                <span id="pi-total-samples" class="result-value">-</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Points Inside Circle</span>
+                                <span id="pi-inside" class="result-value">-</span>
+                            </div>
+                        </div>
+                        <div class="result-highlight">
+                            <div class="result-main">
+                                <span class="result-label">Estimated π</span>
+                                <span id="pi-estimated" class="result-value-large">-</span>
+                            </div>
+                            <div class="result-secondary">
+                                <span class="result-label">Actual π</span>
+                                <span id="pi-actual" class="result-value">3.14159265...</span>
+                            </div>
+                            <div class="result-error">
+                                <span class="result-label">Absolute Error</span>
+                                <span id="pi-error" class="result-value">-</span>
+                            </div>
+                        </div>
+                        <div class="insight">
+                            <strong>💡 Insight:</strong> More samples lead to more accurate estimates. This demonstrates how Monte Carlo methods can approximate mathematical constants through pure randomness!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card fade-in" style="animation-delay: 0.2s;">
+                <div class="card-header">
+                    <div class="card-icon">🎲</div>
+                    <div>
+                        <h2 class="card-title">Dice Probability Simulator</h2>
+                        <p class="card-description">Simulate rolling dice and find the probability of reaching a target sum.</p>
+                    </div>
+                </div>
+
+                <div class="card-content">
+                    <div class="explanation">
+                        <p><strong>The Experiment:</strong> Roll dice repeatedly and track the frequency of each sum.</p>
+                        <p><strong>The Goal:</strong> Discover the empirical probability of rolling your target sum and compare with theoretical values.</p>
+                    </div>
+
+                    <div class="control-row">
+                        <div class="control-group half">
+                            <label for="dice-count">Number of Dice:</label>
+                            <input type="number" id="dice-count" min="1" max="10" value="2" class="input-field">
+                        </div>
+                        <div class="control-group half">
+                            <label for="dice-target">Target Sum (2-<span id="dice-max">12</span>):</label>
+                            <input type="number" id="dice-target" min="2" max="12" value="7" class="input-field">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="dice-rolls">Number of Rolls:</label>
+                        <input type="number" id="dice-rolls" min="100" max="10000000" value="100000" class="input-field" placeholder="Enter number of rolls">
+                        <span class="input-hint">Recommended: 10,000+ for accurate results</span>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="runDiceProbability()">
+                        <span class="btn-icon">▶</span> Simulate Rolls
+                    </button>
+
+                    <div id="dice-results" class="results-area hidden">
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <span class="result-label">Total Rolls</span>
+                                <span id="dice-total-rolls" class="result-value">-</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Dice Count</span>
+                                <span id="dice-count-display" class="result-value">-</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Target Sum</span>
+                                <span id="dice-target-display" class="result-value">-</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Times Achieved</span>
+                                <span id="dice-achieved" class="result-value">-</span>
+                            </div>
+                        </div>
+                        <div class="result-comparison">
+                            <div class="result-box empirical">
+                                <span class="result-box-label">Empirical Probability</span>
+                                <span id="dice-probability" class="result-box-value">-</span>
+                            </div>
+                            <div class="result-box theoretical">
+                                <span class="result-box-label">Theoretical Probability</span>
+                                <span id="dice-theoretical" class="result-box-value">-</span>
+                            </div>
+                        </div>
+                        <div class="insight">
+                            <strong>💡 Insight:</strong> The empirical results approach the theoretical probability as the number of trials increases. This demonstrates the Law of Large Numbers in action!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card fade-in" style="animation-delay: 0.3s;">
+                <div class="card-header">
+                    <div class="card-icon">🎂</div>
+                    <div>
+                        <h2 class="card-title">Birthday Paradox Simulator</h2>
+                        <p class="card-description">Explore the counterintuitive probability of shared birthdays in a group.</p>
+                    </div>
+                </div>
+
+                <div class="card-content">
+                    <div class="explanation">
+                        <p><strong>The Problem:</strong> How many people need to be in a room for there to be a 50%+ chance that at least two share a birthday?</p>
+                        <p><strong>The Answer:</strong> Just 23 people! With 70 people, it's virtually certain.</p>
+                        <p><strong>Educational Note:</strong> Demonstrates probability of shared birthdays through repeated random simulations.</p>
+                    </div>
+
+                    <div class="control-row">
+                        <div class="control-group half">
+                            <label for="birthday-people">People in Room:</label>
+                            <input type="number" id="birthday-people" min="2" max="100" value="23" class="input-field">
+                        </div>
+                        <div class="control-group half">
+                            <label for="birthday-trials">Number of Trials:</label>
+                            <input type="number" id="birthday-trials" min="100" max="100000" value="10000" class="input-field">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="runBirthdayParadox()">
+                        <span class="btn-icon">▶</span> Run Simulation
+                    </button>
+
+                    <div id="birthday-results" class="results-area hidden">
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <span class="result-label">People in Room</span>
+                                <span id="birthday-people-display" class="result-value">-</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Total Trials</span>
+                                <span id="birthday-trials-display" class="result-value">-</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Shared Birthdays</span>
+                                <span id="birthday-shared" class="result-value">-</span>
+                            </div>
+                        </div>
+                        <div class="result-highlight">
+                            <div class="result-main">
+                                <span class="result-label">Probability of Shared Birthday</span>
+                                <span id="birthday-probability" class="result-value-large">-</span>
+                            </div>
+                        </div>
+                        <div class="insight">
+                            <strong>💡 Explanation:</strong> <span id="birthday-explanation">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-title">Monte Carlo Simulation Suite</p>
+            <p class="footer-subtitle">Interactive Computational Probability & Scientific Simulation</p>
+            <div class="footer-meta">
+                <span>Built with HTML, CSS, and JavaScript</span>
+                <span class="separator">•</span>
+                <span>Monte Carlo Methods</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+                   
+    </main>
+
+   
+
+    <script src="script.js"></script>
+</body>
+</html>
